@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <div class="card">
+    <h1>Online Quiz</h1>
+    <h3>Start Assessment to Login</h3>
+    <input type="text" id="username" placeholder="Enter your name">
+    <button onclick="login()">Login</button>
+
+    <p id="msg" class="success"></p>
+    <button id="startBtn" style="display:none" onclick="goDashboard()">Start Quiz</button>
+  </div>
+</div>
+
+<script>
+function login() {
+  const name = document.getElementById("username").value.trim();
+  if (!name) return alert("Enter name");
+
+  localStorage.setItem("username", name);
+  document.getElementById("msg").innerText = "Logged in successfully";
+  document.getElementById("startBtn").style.display = "block";
+}
+
+function goDashboard() {
+  window.location.href = "dashboard.html";
+}
+</script>
+
+</body>
+</html>

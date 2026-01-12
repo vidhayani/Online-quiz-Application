@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Select Subject</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <div class="card">
+    <h2>Select Subject</h2>
+
+    <button onclick="select('english')">English Grammar</button>
+    <button onclick="select('maths')">Maths</button>
+    <button onclick="select('social')">Social</button>
+  </div>
+</div>
+
+<script>
+function select(sub) {
+  localStorage.setItem("subject", sub);
+  window.location.href = "script.html";
+}
+</script>
+
+</body>
+</html>

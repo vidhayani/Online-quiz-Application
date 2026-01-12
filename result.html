@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Result</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <div class="card">
+    <h2>Quiz Result</h2>
+
+    <p id="score"></p>
+    <p id="percent"></p>
+
+    <canvas id="chart" width="300" height="200"></canvas>
+
+    <button onclick="location.href='index.html'">Restart</button>
+  </div>
+</div>
+
+<script>
+const score = +localStorage.getItem("score");
+const total = +localStorage.getItem("total");
+const percent = ((score/total)*100).toFixed(2);
+
+document.getElementById("score").innerText = `Score: ${score}/${total}`;
+document.getElementById("percent").innerText = `Percentage: ${percent}%`;
+
+const ctx = document.getElementById("chart").getContext("2d");
+ctx.fillStyle = "#0f4c75";
+ctx.fillRect(50,150,50,-score*10);
+ctx.fillStyle = "#ccc";
+ctx.fillRect(150,150,50,-(total-score)*10);
+</script>
+
+</body>
+</html>

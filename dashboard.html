@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dashboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="container">
+  <div class="card">
+    <h2>Welcome <span id="name"></span></h2>
+    <p>3 Subjects • 15 Questions • 10 Minutes</p>
+
+    <button onclick="goSubject()">Start Quiz</button>
+  </div>
+</div>
+
+<script>
+document.getElementById("name").innerText = localStorage.getItem("username");
+
+function goSubject() {
+  window.location.href = "subject.html";
+}
+</script>
+
+</body>
+</html>
